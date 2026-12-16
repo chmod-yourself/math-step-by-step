@@ -225,16 +225,8 @@ section[id]{scroll-margin-top:92px;}
 }
 .nav a:hover{color:var(--text);}
 .nav a:hover::after{transform:scaleX(1);}
-
-.header-cta{
-  display:none;
-  padding:11px 20px;
-  font-size:.9rem;
-  flex-shrink:0;
-}
-@media (min-width: 1100px){
-  .header-cta{display:inline-flex;}
-}
+.nav a.is-active{color:var(--text);}
+.nav a.is-active::after{transform:scaleX(1);}
 
 .burger{
   display:none;
@@ -1135,6 +1127,7 @@ input:focus,select:focus,textarea:focus{
   }
   .nav a::after{display:none;}
   .nav a:hover{background:var(--card);}
+  .nav a.is-active{background:var(--card);color:var(--text);}
 
   .hero-inner{grid-template-columns:1fr;}
   .hero-art{order:2; min-height:320px; margin-top:8px;}
@@ -1225,8 +1218,6 @@ input:focus,select:focus,textarea:focus{
       <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-
-    <a class="btn btn-primary header-cta" href="#contacts">Записаться</a>
 
     <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
       <span></span><span></span><span></span>
@@ -1718,6 +1709,45 @@ input:focus,select:focus,textarea:focus{
     });
   }
 
+  /* Подсветка активного раздела в меню при прокрутке */
+  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
+  var navSections = navLinks.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
+  });
+
+  function updateActiveNav() {
+    if (!navLinks.length) {
+      return;
+    }
+
+    var doc = document.documentElement;
+    var scrolled = window.pageYOffset || doc.scrollTop || 0;
+    var header = document.querySelector('.site-header');
+    var offset = (header ? header.offsetHeight : 0) + 120;
+    var currentLink = null;
+
+    if (scrolled + window.innerHeight >= doc.scrollHeight - 4) {
+      currentLink = navLinks[navLinks.length - 1];
+    } else {
+      navLinks.forEach(function (link, index) {
+        var section = navSections[index];
+        if (section && section.getBoundingClientRect().top <= offset) {
+          currentLink = link;
+        }
+      });
+    }
+
+    navLinks.forEach(function (link) {
+      var isActive = link === currentLink;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
   /* Индикатор прокрутки и плавающая кнопка записи */
   var progress = document.getElementById('scroll-progress');
   var floatingCta = document.getElementById('floating-cta');
@@ -1743,7 +1773,10 @@ input:focus,select:focus,textarea:focus{
     scrollTicking = false;
   }
 
+  window.addEventListener('resize', updateActiveNav);
+
   window.addEventListener('scroll', function () {
+    updateActiveNav();
     if (!scrollTicking) {
       window.requestAnimationFrame(onScroll);
       scrollTicking = true;
@@ -1751,6 +1784,7 @@ input:focus,select:focus,textarea:focus{
   }, { passive: true });
 
   onScroll();
+  updateActiveNav();
 
   /* Форма заявки */
   var form = document.getElementById('booking-form');
