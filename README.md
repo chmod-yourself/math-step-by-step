@@ -17,10 +17,10 @@ https://chmod-yourself.github.io/math-step-by-step/
 
 - `main` — основная ветвь с опубликованной версией сайта.
 - `feature/photos` — добавление трёх фотографий в разделы сайта.
-- `feature/header-cta` — кнопка «Записаться» в шапке сайта.
+- `feature/nav-highlight` — подсветка активного раздела в меню при прокрутке.
 - `feature/contrast-fix` — повышение контраста зелёных ссылок и подписей.
 
-Ветви `feature/photos`, `feature/header-cta` и `feature/contrast-fix` объединены с `main` через pull request.
+Ветви `feature/photos`, `feature/nav-highlight` и `feature/contrast-fix` объединены с `main` через pull request.
 
 ## Изображения
 
