@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Математика шаг за шагом — бережные занятия для детей 5–10 лет</title>
+<meta name="description" content="Дополнительные занятия по математике для детей 5–10 лет в Санкт-Петербурге: онлайн и офлайн. Подготовка к школе, счёт и логика, помощь со школьной программой.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ---------- Переменные и база ---------- */
+:root{
+  --bg:#FDFBF7;
+  --text:#2F2A26;
+  --accent:#E8A87C;
+  --accent-hover:#DD9668;
+  --accent-2:#7BAE9B;
+  --card:#FFF6EC;
+  --muted:#6B625B;
+  --line:rgba(47,42,38,.10);
+  --radius-lg:26px;
+  --radius-md:18px;
+  --shadow-sm:0 4px 14px rgba(47,42,38,.05);
+  --shadow-md:0 12px 30px rgba(47,42,38,.08);
+  --shadow-lg:0 22px 48px rgba(47,42,38,.13);
+  --font-body:-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display:Georgia, "Times New Roman", "PT Serif", serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:92px;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.01em;
+  line-height:1.16;
+  margin:0 0 16px;
+  color:var(--text);
+}
+
+h1{font-size:clamp(2rem, 4.6vw, 3.35rem);}
+h2{font-size:clamp(1.65rem, 3.2vw, 2.45rem);}
+h3{font-size:clamp(1.15rem, 1.8vw, 1.32rem); line-height:1.3;}
+
+p{margin:0 0 14px;}
+p:last-child{margin-bottom:0;}
+
+a{color:var(--accent-2);text-decoration:none;transition:color .2s ease;}
+a:hover{color:var(--text);}
+
+ul{margin:0;padding:0;list-style:none;}
+
+.container{
+  width:100%;
+  max-width:1140px;
+  margin:0 auto;
+  padding:0 22px;
+}
+
+section[id]{scroll-margin-top:92px;}
+
+.section{padding:clamp(56px, 7vw, 92px) 0;}
+
+.section-head{
+  max-width:660px;
+  margin-bottom:clamp(28px, 4vw, 44px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent-2);
+  margin:0 0 14px;
+}
+.eyebrow::before{
+  content:"";
+  width:24px;
+  height:2px;
+  border-radius:2px;
+  background:var(--accent-2);
+}
+
+.lead{
+  color:var(--muted);
+  font-size:clamp(1rem, 1.3vw, 1.09rem);
+}
+
+/* ---------- Кнопки ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 30px;
+  border-radius:999px;
+  border:2px solid transparent;
+  font-family:inherit;
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.2;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .22s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease, color .25s ease;
+  text-decoration:none;
+}
+.btn-primary{
+  background:var(--accent);
+  color:var(--text);
+  box-shadow:0 10px 24px rgba(232,168,124,.38);
+}
+.btn-primary:hover{
+  background:var(--accent-hover);
+  color:var(--text);
+  transform:translateY(-3px);
+  box-shadow:0 16px 32px rgba(232,168,124,.46);
+}
+.btn-primary:active{transform:translateY(-1px);}
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border-color:rgba(47,42,38,.18);
+}
+.btn-ghost:hover{
+  border-color:var(--accent-2);
+  color:var(--accent-2);
+  transform:translateY(-3px);
+}
+.btn:focus-visible{
+  outline:3px solid var(--accent-2);
+  outline-offset:3px;
+}
+
+/* ---------- Шапка ---------- */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(253,251,247,.86);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(47,42,38,.07);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:74px;
+}
+
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:var(--text);
+  font-weight:800;
+  font-size:1.18rem;
+  letter-spacing:-.015em;
+  line-height:1.15;
+  flex-shrink:0;
+}
+.logo:hover{color:var(--text);}
+.logo-mark{
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg, #FF8A3D, #16A97C);
+  box-shadow:0 10px 22px rgba(255,138,61,.45);
+}
+.logo-mark svg{display:block;}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.nav a{
+  position:relative;
+  display:inline-block;
+  padding:9px 13px;
+  border-radius:10px;
+  font-size:.95rem;
+  font-weight:500;
+  color:var(--muted);
+  transition:color .2s ease, background-color .2s ease;
+}
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:13px;
+  right:13px;
+  bottom:5px;
+  height:2px;
+  border-radius:2px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .25s ease;
+}
+.nav a:hover{color:var(--text);}
+.nav a:hover::after{transform:scaleX(1);}
+
+.header-cta{display:none;}
+
+.burger{
+  display:none;
+  position:relative;
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  border:1.5px solid rgba(47,42,38,.14);
+  border-radius:14px;
+  background:transparent;
+  cursor:pointer;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.burger:hover{border-color:var(--accent);}
+.burger span{
+  position:absolute;
+  left:12px;
+  right:12px;
+  height:2px;
+  border-radius:2px;
+  background:var(--text);
+  transition:transform .3s ease, opacity .2s ease;
+}
+.burger span:nth-child(1){top:16px;}
+.burger span:nth-child(2){top:22px;}
+.burger span:nth-child(3){top:28px;}
+.burger.is-open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger.is-open span:nth-child(2){opacity:0;}
+.burger.is-open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  padding:clamp(44px, 6vw, 84px) 0 clamp(52px, 7vw, 96px);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-30%;
+  left:-12%;
+  right:-12%;
+  height:760px;
+  background:
+    radial-gradient(560px 430px at 12% 14%, rgba(232,168,124,.24), transparent 72%),
+    radial-gradient(520px 400px at 88% 4%, rgba(123,174,155,.20), transparent 72%);
+  pointer-events:none;
+  z-index:0;
+}
+.hero-inner{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:clamp(32px, 5vw, 64px);
+  align-items:center;
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(123,174,155,.14);
+  color:#4F7E6E;
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  margin-bottom:20px;
+}
+.hero-badge .dot-live{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent-2);
+  box-shadow:0 0 0 4px rgba(123,174,155,.22);
+}
+
+.hero h1{margin-bottom:18px;}
+
+.hero-text{
+  color:var(--muted);
+  font-size:clamp(1rem, 1.35vw, 1.12rem);
+  max-width:520px;
+  margin-bottom:28px;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:26px;
+}
+
+.hero-points{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 26px;
+  font-size:.9rem;
+  color:var(--muted);
+}
+.hero-points li{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.hero-points li::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  flex:0 0 7px;
+}
+
+/* Иллюстрация */
+.hero-art{
+  position:relative;
+  min-height:360px;
+  display:grid;
+  place-items:center;
+}
+.hero-blob{
+  position:absolute;
+  width:min(400px, 92%);
+  aspect-ratio:1;
+  border-radius:44% 56% 58% 42% / 48% 42% 58% 52%;
+  background:linear-gradient(150deg, rgba(232,168,124,.55), rgba(123,174,155,.42));
+  filter:blur(1px);
+  animation:blobMorph 16s ease-in-out infinite;
+}
+@keyframes blobMorph{
+  0%,100%{border-radius:44% 56% 58% 42% / 48% 42% 58% 52%; transform:rotate(0deg) scale(1);}
+  50%{border-radius:58% 42% 44% 56% / 56% 58% 42% 44%; transform:rotate(9deg) scale(1.05);}
+}
+
+.lesson-card{
+  position:relative;
+  z-index:2;
+  width:min(302px, 84%);
+  background:#FFFFFF;
+  border:1px solid rgba(47,42,38,.06);
+  border-radius:var(--radius-lg);
+  padding:24px 22px;
+  box-shadow:var(--shadow-lg);
+  transform:rotate(-2deg);
+  transition:transform .45s cubic-bezier(.2,.8,.3,1), box-shadow .45s ease;
+}
+.lesson-card:hover{
+  transform:rotate(0deg) translateY(-8px);
+  box-shadow:0 30px 60px rgba(47,42,38,.16);
+}
+.lesson-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.lesson-emoji{
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:1.35rem;
+  background:rgba(232,168,124,.20);
+}
+.lesson-tag{
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#4F7E6E;
+  background:rgba(123,174,155,.16);
+  padding:6px 12px;
+  border-radius:999px;
+}
+.lesson-title{
+  font-weight:700;
+  font-size:1.02rem;
+  margin:0 0 16px;
+}
+.lesson-row{
+  display:flex;
+  gap:9px;
+  margin-bottom:10px;
+}
+.dot{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+}
+.dot-a{background:linear-gradient(140deg, #E8A87C, #F5CFB2);}
+.dot-b{background:linear-gradient(140deg, #7BAE9B, #A9D2C5);}
+.lesson-progress{
+  height:8px;
+  border-radius:99px;
+  background:#F2E9DE;
+  overflow:hidden;
+  margin:16px 0 12px;
+}
+.lesson-progress span{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:99px;
+  background:linear-gradient(90deg, var(--accent), var(--accent-2));
+  animation:progressFill 2.6s ease-out .6s forwards;
+}
+@keyframes progressFill{to{width:74%;}}
+.lesson-caption{
+  font-family:var(--font-display);
+  font-size:1.16rem;
+  font-weight:700;
+  margin:0;
+  color:var(--text);
+}
+
+.float-chip{
+  position:absolute;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  border-radius:18px;
+  font-family:var(--font-display);
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--text);
+  background:#FFFFFF;
+  box-shadow:var(--shadow-md);
+  animation:floaty 6s ease-in-out infinite;
+}
+.chip-1{top:6%; left:2%; color:#C4794A; animation-delay:0s;}
+.chip-2{bottom:14%; left:0%; color:#4F7E6E; animation-delay:1.4s;}
+.chip-3{top:12%; right:2%; color:#4F7E6E; animation-delay:.7s;}
+
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(-3deg);}
+  50%{transform:translateY(-14px) rotate(3deg);}
+}
+
+/* ---------- О занятиях ---------- */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(28px, 4vw, 56px);
+  align-items:start;
+}
+.about-text p{color:var(--muted);}
+
+.about-features{
+  display:grid;
+  gap:16px;
+}
+.feature{
+  display:flex;
+  gap:16px;
+  padding:22px;
+  border-radius:var(--radius-md);
+  background:var(--card);
+  border:1px solid rgba(47,42,38,.05);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.feature:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+}
+.feature-icon{
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:1.25rem;
+  background:rgba(255,255,255,.85);
+  box-shadow:var(--shadow-sm);
+}
+.feature h3{
+  font-size:1.03rem;
+  margin:0 0 6px;
+  font-family:var(--font-body);
+  font-weight:700;
+  letter-spacing:0;
+}
+.feature p{
+  margin:0;
+  font-size:.94rem;
+  color:var(--muted);
+}
+
+/* ---------- Программы ---------- */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(248px, 1fr));
+  gap:22px;
+}
+
+.program-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding:28px 26px;
+  border-radius:var(--radius-lg);
+  background:var(--card);
+  border:1px solid rgba(47,42,38,.06);
+  box-shadow:var(--shadow-sm);
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  overflow:hidden;
+}
+.program-card::after{
+  content:"";
+  position:absolute;
+  top:-40px;
+  right:-40px;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(232,168,124,.28), transparent 70%);
+  opacity:0;
+  transition:opacity .35s ease;
+}
+.program-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lg);
+  border-color:rgba(232,168,124,.42);
+}
+.program-card:hover::after{opacity:1;}
+
+.program-icon{
+  width:54px;
+  height:54px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  font-size:1.5rem;
+  margin-bottom:18px;
+  background:linear-gradient(140deg, rgba(232,168,124,.35), rgba(123,174,155,.28));
+}
+.program-card h3{margin-bottom:8px;}
+.program-card p{
+  color:var(--muted);
+  font-size:.94rem;
+  margin-bottom:20px;
+}
+.age-badge{
+  align-self:flex-start;
+  margin-top:auto;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:700;
+  color:#4F7E6E;
+  background:rgba(123,174,155,.16);
+}
+
+/* ---------- Как проходят занятия ---------- */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(228px, 1fr));
+  gap:22px;
+  counter-reset:step;
+}
+.step{
+  position:relative;
+  padding:28px 24px 26px;
+  border-radius:var(--radius-lg);
+  background:#FFFFFF;
+  border:1px solid rgba(47,42,38,.06);
+  box-shadow:var(--shadow-sm);
+  transition:transform .28s ease, box-shadow .28s ease;
+}
+.step:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-md);
+}
+.step-num{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  margin-bottom:18px;
+  font-family:var(--font-display);
+  font-size:1.12rem;
+  font-weight:700;
+  color:var(--text);
+  background:linear-gradient(140deg, var(--accent), #F5CFB2);
+  box-shadow:0 8px 18px rgba(232,168,124,.36);
+}
+.step:nth-child(even) .step-num{
+  background:linear-gradient(140deg, var(--accent-2), #A9D2C5);
+  box-shadow:0 8px 18px rgba(123,174,155,.34);
+}
+.step h3{font-size:1.04rem; font-family:var(--font-body); margin-bottom:8px;}
+.step p{font-size:.94rem; color:var(--muted); margin:0;}
+
+/* ---------- Отзывы ---------- */
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(270px, 1fr));
+  gap:22px;
+}
+.review-card{
+  display:flex;
+  flex-direction:column;
+  padding:28px 26px;
+  border-radius:var(--radius-lg);
+  background:var(--card);
+  border:1px solid rgba(47,42,38,.06);
+  box-shadow:var(--shadow-sm);
+  transition:transform .28s ease, box-shadow .28s ease;
+}
+.review-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-md);
+}
+.review-stars{
+  color:var(--accent);
+  letter-spacing:3px;
+  font-size:.95rem;
+  margin-bottom:14px;
+}
+.review-text{
+  color:var(--text);
+  font-size:.97rem;
+  margin-bottom:22px;
+}
+.review-author{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:auto;
+}
+.avatar{
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:.95rem;
+  color:var(--text);
+  background:linear-gradient(140deg, rgba(232,168,124,.55), rgba(123,174,155,.45));
+}
+.review-author strong{
+  display:block;
+  font-size:.94rem;
+  font-weight:700;
+}
+.review-author span{
+  display:block;
+  font-size:.83rem;
+  color:var(--muted);
+}
+
+/* ---------- Контакты и форма ---------- */
+.contacts-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:clamp(24px, 3.5vw, 44px);
+  align-items:start;
+}
+
+.form-card{
+  padding:clamp(24px, 3.4vw, 38px);
+  border-radius:var(--radius-lg);
+  background:var(--card);
+  border:1px solid rgba(47,42,38,.06);
+  box-shadow:var(--shadow-md);
+}
+.form-card h3{
+  font-size:1.28rem;
+  margin-bottom:8px;
+}
+.form-note{
+  font-size:.9rem;
+  color:var(--muted);
+  margin-bottom:24px;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.field-full{grid-column:1 / -1;}
+
+label{
+  font-size:.85rem;
+  font-weight:700;
+  color:var(--muted);
+  letter-spacing:.01em;
+}
+
+input,select,textarea{
+  width:100%;
+  font-family:inherit;
+  font-size:.97rem;
+  color:var(--text);
+  background:#FFFFFF;
+  border:1.5px solid rgba(47,42,38,.13);
+  border-radius:14px;
+  padding:13px 16px;
+  transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+  -webkit-appearance:none;
+  appearance:none;
+}
+textarea{
+  min-height:100px;
+  resize:vertical;
+  line-height:1.5;
+}
+select{
+  background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                   linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:calc(100% - 21px) calc(50% + 1px), calc(100% - 15px) calc(50% + 1px);
+  background-size:6px 6px, 6px 6px;
+  background-repeat:no-repeat;
+  padding-right:42px;
+}
+input::placeholder,textarea::placeholder{color:#A79C92;}
+
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--accent-2);
+  box-shadow:0 0 0 4px rgba(123,174,155,.18);
+}
+
+.form-submit{
+  grid-column:1 / -1;
+  width:100%;
+  margin-top:6px;
+}
+
+.form-hint{
+  grid-column:1 / -1;
+  font-size:.8rem;
+  color:var(--muted);
+  text-align:center;
+  margin:0;
+}
+
+.form-success{
+  display:none;
+  margin-top:18px;
+  padding:16px 20px;
+  border-radius:14px;
+  background:rgba(123,174,155,.16);
+  border:1px solid rgba(123,174,155,.4);
+  color:#3F6B5C;
+  font-size:.93rem;
+  font-weight:600;
+}
+.form-success.is-visible{display:block; animation:fadeUp .5s ease both;}
+
+/* Контактная информация */
+.contact-card{
+  padding:clamp(24px, 3.4vw, 34px);
+  border-radius:var(--radius-lg);
+  background:#FFFFFF;
+  border:1px solid rgba(47,42,38,.06);
+  box-shadow:var(--shadow-sm);
+}
+.contact-card h3{font-size:1.15rem; margin-bottom:20px;}
+
+.contact-list{display:grid; gap:18px;}
+.contact-item{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+.contact-icon{
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:1.1rem;
+  background:rgba(232,168,124,.22);
+}
+.contact-item dt{
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:3px;
+}
+.contact-item dd{
+  margin:0;
+  font-size:.97rem;
+  font-weight:600;
+}
+.contact-item dd a{color:var(--text);}
+.contact-item dd a:hover{color:var(--accent-2);}
+.contact-item small{
+  display:block;
+  font-weight:500;
+  font-size:.84rem;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.contact-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:22px;
+  padding:10px 16px;
+  border-radius:999px;
+  background:rgba(123,174,155,.15);
+  color:#4F7E6E;
+  font-size:.84rem;
+  font-weight:700;
+}
+
+/* ---------- Футер ---------- */
+.site-footer{
+  border-top:1px solid rgba(47,42,38,.08);
+  background:var(--card);
+  padding:clamp(38px, 5vw, 56px) 0 28px;
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.2fr .8fr .8fr;
+  gap:32px;
+  padding-bottom:32px;
+}
+.footer-brand p{
+  color:var(--muted);
+  font-size:.92rem;
+  max-width:320px;
+  margin-top:14px;
+}
+.footer-col h4{
+  font-family:var(--font-body);
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0 0 14px;
+}
+.footer-col ul{display:grid; gap:9px;}
+.footer-col a{
+  color:var(--text);
+  font-size:.93rem;
+}
+.footer-col a:hover{color:var(--accent-2);}
+
+.footer-bottom{
+  border-top:1px solid rgba(47,42,38,.09);
+  padding-top:22px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  justify-content:space-between;
+  align-items:center;
+  font-size:.84rem;
+  color:var(--muted);
+}
+
+/* ---------- Анимации появления ---------- */
+.js .reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);
+  will-change:opacity, transform;
+}
+.js .reveal.is-visible{
+  opacity:1;
+  transform:none;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:none;}
+}
+
+/* ---------- Верхняя announce-полоса ---------- */
+.announce-bar{
+  background:#463C33;
+  color:#FDFBF7;
+  font-size:.92rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  padding:14px 0;
+}
+.announce-bar .container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  text-align:center;
+  flex-wrap:wrap;
+}
+.announce-text{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.announce-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 20px;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--text);
+  font-weight:700;
+  font-size:.9rem;
+  line-height:1;
+  text-decoration:none;
+  box-shadow:0 10px 22px rgba(232,168,124,.4);
+  transition:background-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.announce-btn:hover{
+  background:var(--accent-hover);
+  color:var(--text);
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(232,168,124,.5);
+}
+.announce-btn:focus-visible{
+  outline:3px solid #FDFBF7;
+  outline-offset:3px;
+}
+.announce-dot{
+  width:8px;
+  height:8px;
+  flex:0 0 8px;
+  border-radius:50%;
+  background:#E4572E;
+  box-shadow:0 0 0 4px rgba(228,87,46,.22);
+  animation:announceBlink 1.4s ease-in-out infinite;
+}
+@keyframes announceBlink{
+  0%,100%{opacity:1; transform:scale(1);}
+  50%{opacity:.3; transform:scale(.82);}
+}
+
+/* ---------- Индикатор прокрутки ---------- */
+.scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0;
+  z-index:100;
+  background:linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow:0 0 10px rgba(232,168,124,.55);
+  transition:width .1s linear;
+}
+
+/* ---------- Плавающая кнопка записи ---------- */
+.floating-cta{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:70;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:15px 24px;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--text);
+  font-weight:700;
+  font-size:.98rem;
+  line-height:1;
+  box-shadow:0 16px 34px rgba(232,168,124,.5);
+  opacity:0;
+  transform:translateY(20px) scale(.94);
+  pointer-events:none;
+  transition:opacity .32s ease, transform .32s cubic-bezier(.2,.8,.3,1), background-color .25s ease, box-shadow .25s ease;
+}
+.floating-cta.is-visible{
+  opacity:1;
+  transform:none;
+  pointer-events:auto;
+}
+.floating-cta:hover{
+  background:var(--accent-hover);
+  color:var(--text);
+  transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(232,168,124,.6);
+}
+.floating-cta:focus-visible{
+  outline:3px solid var(--accent-2);
+  outline-offset:3px;
+}
+.floating-cta .floating-cta-icon{
+  font-size:1.15rem;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 980px){
+  .header-inner{min-height:68px;}
+
+  .burger{display:block;}
+
+  .nav{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:2px;
+    padding:0 22px;
+    background:var(--bg);
+    border-bottom:1px solid rgba(47,42,38,.08);
+    box-shadow:0 18px 34px rgba(47,42,38,.10);
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    pointer-events:none;
+    transition:max-height .38s ease, opacity .25s ease, padding .32s ease;
+  }
+  .nav.is-open{
+    max-height:420px;
+    opacity:1;
+    padding:10px 22px 22px;
+    pointer-events:auto;
+  }
+  .nav a{
+    padding:14px 12px;
+    font-size:1rem;
+    border-radius:12px;
+  }
+  .nav a::after{display:none;}
+  .nav a:hover{background:var(--card);}
+
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-art{order:2; min-height:320px; margin-top:8px;}
+  .hero-text{max-width:none;}
+
+  .about-grid{grid-template-columns:1fr;}
+  .contacts-grid{grid-template-columns:1fr;}
+
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-brand{grid-column:1 / -1;}
+}
+
+@media (max-width: 640px){
+  body{font-size:16px;}
+
+  .container{padding:0 18px;}
+
+  .logo-text small{display:none;}
+  .logo{font-size:.95rem;}
+
+  .hero-actions .btn{width:100%;}
+  .hero-points{gap:8px 18px; font-size:.86rem;}
+
+  .hero-art{min-height:290px;}
+  .float-chip{width:48px; height:48px; font-size:1.1rem; border-radius:15px;}
+  .chip-1{left:-2%;}
+  .chip-3{right:-2%;}
+
+  .form-grid{grid-template-columns:1fr;}
+  .form-submit{grid-column:1;}
+  .form-hint{grid-column:1;}
+
+  .footer-top{grid-template-columns:1fr; gap:26px;}
+  .footer-bottom{flex-direction:column; align-items:flex-start;}
+}
+
+@media (max-width: 400px){
+  .float-chip{display:none;}
+}
+
+/* ---------- Предпочтения по анимациям ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .js .reveal{opacity:1; transform:none;}
+  .lesson-progress span{width:74%;}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<div class="announce-bar">
+  <div class="container">
+    <span class="announce-text">
+      <span class="announce-dot" aria-hidden="true"></span>
+      Первое пробное занятие — бесплатно
+    </span>
+    <a class="announce-btn" href="#contacts">Записаться</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="Математика шаг за шагом — на главную">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+          <rect x="3.4" y="14" width="4.2" height="6.6" rx="1.5" fill="#FFFFFF"/>
+          <rect x="9.9" y="9.4" width="4.2" height="11.2" rx="1.5" fill="#FFFFFF"/>
+          <rect x="16.4" y="4.8" width="4.2" height="15.8" rx="1.5" fill="#FFFFFF"/>
+        </svg>
+      </span>
+      <span class="logo-text">Математика шаг за шагом</span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+      <a href="#about">О занятиях</a>
+      <a href="#programs">Программы</a>
+      <a href="#how">Как проходят занятия</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="hero-badge"><span class="dot-live" aria-hidden="true"></span> Онлайн и офлайн · Санкт-Петербург</p>
+
+        <h1 id="hero-title">Занятия математикой для детей 5–10 лет</h1>
+
+        <p class="hero-text">
+          Помогаем понять, а не зазубрить: считаем, рассуждаем и учимся не бояться ошибок.
+          Маленькими шагами — к уверенности и интересу к математике.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contacts">Записаться на пробное занятие</a>
+          <a class="btn btn-ghost" href="#about">Узнать о занятиях</a>
+        </div>
+
+        <ul class="hero-points">
+          <li>Пробное занятие — знакомство и диагностика</li>
+          <li>Небольшие группы</li>
+          <li>Онлайн и офлайн</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-blob"></div>
+
+        <div class="lesson-card">
+          <div class="lesson-card-top">
+            <span class="lesson-emoji">🧮</span>
+            <span class="lesson-tag">Шаг 1</span>
+          </div>
+          <p class="lesson-title">Считаем и сравниваем</p>
+          <div class="lesson-row">
+            <span class="dot dot-a"></span>
+            <span class="dot dot-a"></span>
+            <span class="dot dot-a"></span>
+          </div>
+          <div class="lesson-row">
+            <span class="dot dot-b"></span>
+            <span class="dot dot-b"></span>
+          </div>
+          <div class="lesson-progress"><span></span></div>
+          <p class="lesson-caption">3 + 2 = 5</p>
+        </div>
+
+        <span class="float-chip chip-1">7</span>
+        <span class="float-chip chip-2">+</span>
+        <span class="float-chip chip-3">✓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- О занятиях -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="eyebrow">О занятиях</p>
+          <h2 id="about-title">Шаг за шагом — спокойно и понятно</h2>
+          <p class="lead">
+            Мы не торопим и не сравниваем детей между собой. Сначала разбираемся, что ребёнок уже умеет,
+            и только потом двигаемся дальше — маленькими, посильными шагами.
+          </p>
+          <p class="lead">
+            На занятиях развиваем счёт, логику и умение рассуждать. Ошибка здесь — не повод для тревоги,
+            а подсказка, что стоит объяснить иначе.
+          </p>
+          <p class="lead">
+            Родитель в курсе прогресса: после занятия мы коротко рассказываем, что получилось
+            и над чем работаем дальше.
+          </p>
+        </div>
+
+        <div class="about-features reveal">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">🪜</span>
+            <div>
+              <h3>От простого к сложному</h3>
+              <p>Новая тема опирается на то, что ребёнок уже уверенно делает.</p>
+            </div>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">🌿</span>
+            <div>
+              <h3>Без стресса и спешки</h3>
+              <p>Темп подстраиваем под ребёнка, а не под программу «в среднем».</p>
+            </div>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">🤝</span>
+            <div>
+              <h3>Внимание к каждому</h3>
+              <p>Небольшие группы и индивидуальные занятия — видно каждого ребёнка.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Программы -->
+  <section class="section" id="programs" aria-labelledby="programs-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Программы</p>
+        <h2 id="programs-title">Направления занятий</h2>
+        <p class="lead">Выберите то, что ближе вашему ребёнку сейчас. На пробном занятии уточним детали и предложим подходящий формат.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="program-card reveal">
+          <span class="program-icon" aria-hidden="true">🎒</span>
+          <h3>Подготовка к школе</h3>
+          <p>Знакомимся с цифрами, составом числа и первыми задачами. Формируем привычку заниматься и не бояться нового.</p>
+          <span class="age-badge">5–7 лет</span>
+        </article>
+
+        <article class="program-card reveal">
+          <span class="program-icon" aria-hidden="true">🔢</span>
+          <h3>Счёт и логика</h3>
+          <p>Тренируем устный счёт, внимание и логическое мышление через игры, наглядные задачи и простые головоломки.</p>
+          <span class="age-badge">5–8 лет</span>
+        </article>
+
+        <article class="program-card reveal">
+          <span class="program-icon" aria-hidden="true">📘</span>
+          <h3>Помощь по школьной программе</h3>
+          <p>Разбираем непонятные темы спокойным темпом и закрываем пробелы — без давления и гонки за оценкой.</p>
+          <span class="age-badge">7–10 лет</span>
+        </article>
+
+        <article class="program-card reveal">
+          <span class="program-icon" aria-hidden="true">💡</span>
+          <h3>Развитие математического мышления</h3>
+          <p>Нестандартные задачи, закономерности и первые олимпиадные идеи — для любознательных детей.</p>
+          <span class="age-badge">8–10 лет</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как проходят занятия -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Как проходят занятия</p>
+        <h2 id="how-title">Четыре шага от знакомства до результата</h2>
+        <p class="lead">Понятный процесс без сюрпризов — вы заранее знаете, что будет происходить.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Знакомство и диагностика</h3>
+          <p>На первом занятии определяем уровень и интересы ребёнка, обсуждаем ваши ожидания.</p>
+        </article>
+
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Индивидуальный план</h3>
+          <p>Собираем понятный маршрут: какие темы и в каком темпе будем проходить.</p>
+        </article>
+
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Занятия с игровыми элементами</h3>
+          <p>Объясняем на наглядных примерах, закрепляем через игру и короткие задания.</p>
+        </article>
+
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>Обратная связь родителю</h3>
+          <p>После занятия коротко рассказываем, что получилось и что будем делать дальше.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section class="section" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Отзывы</p>
+        <h2 id="reviews-title">Что говорят родители</h2>
+        <p class="lead">Несколько историй о том, как спокойные и понятные занятия меняют отношение к математике.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card reveal">
+          <p class="review-stars" aria-label="Оценка 5 из 5">★★★★★</p>
+          <p class="review-text">
+            «Дочка раньше плакала над домашкой по математике. Здесь её сначала спокойно расспросили,
+            а потом начали с самого простого. Через два месяца она сама садится считать».
+          </p>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">ЕК</span>
+            <div>
+              <strong>Екатерина</strong>
+              <span>мама Софии, 7 лет</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card reveal">
+          <p class="review-stars" aria-label="Оценка 5 из 5">★★★★★</p>
+          <p class="review-text">
+            «Готовились к первому классу и переживали, что сыну будет сложно. Педагог объясняет
+            очень по-доброму, без спешки. Сейчас он уверенно считает до 20 и любит задачки на логику».
+          </p>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">АМ</span>
+            <div>
+              <strong>Алексей</strong>
+              <span>папа Миши, 6 лет</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card reveal">
+          <p class="review-stars" aria-label="Оценка 5 из 5">★★★★★</p>
+          <p class="review-text">
+            «Занимаемся онлайн из Приморского района — очень удобно. После каждого занятия
+            приходит короткий отзыв, понятно, что мы делаем и зачем. Ни разу не пожалели».
+          </p>
+          <div class="review-author">
+            <span class="avatar" aria-hidden="true">МС</span>
+            <div>
+              <strong>Марина</strong>
+              <span>мама Артёма, 9 лет</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты и запись -->
+  <section class="section" id="contacts" aria-labelledby="contacts-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Контакты и запись</p>
+        <h2 id="contacts-title">Запишитесь на пробное занятие</h2>
+        <p class="lead">Оставьте заявку — мы свяжемся с вами, ответим на вопросы и подберём удобное время.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="form-card reveal">
+          <h3>Заявка на занятие</h3>
+          <p class="form-note">Пробное занятие — это знакомство: диагностика, первые задания и ответы на ваши вопросы.</p>
+
+          <form class="form-grid" id="booking-form" action="#" method="post" novalidate>
+            <div class="field">
+              <label for="parent-name">Имя родителя</label>
+              <input type="text" id="parent-name" name="parent-name" placeholder="Как к вам обращаться" required autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="parent-phone">Телефон или мессенджер</label>
+              <input type="tel" id="parent-phone" name="parent-phone" placeholder="+7 900 000-00-00" required autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="child-age">Возраст ребёнка</label>
+              <select id="child-age" name="child-age" required>
+                <option value="" selected disabled>Выберите возраст</option>
+                <option value="5">5 лет</option>
+                <option value="6">6 лет</option>
+                <option value="7">7 лет</option>
+                <option value="8">8 лет</option>
+                <option value="9">9 лет</option>
+                <option value="10">10 лет</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="format">Формат занятий</label>
+              <select id="format" name="format">
+                <option value="online">Онлайн</option>
+                <option value="offline">Офлайн в Санкт-Петербурге</option>
+                <option value="any" selected>Пока не решили</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="comment">Комментарий</label>
+              <textarea id="comment" name="comment" placeholder="Расскажите о ребёнке: что получается, что даётся сложнее, удобное время занятий"></textarea>
+            </div>
+
+            <button class="btn btn-primary form-submit" type="submit">Отправить заявку</button>
+            <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          </form>
+
+          <p class="form-success" id="form-success" role="status">
+            Спасибо! Заявка отправлена — мы свяжемся с вами в ближайшее время.
+          </p>
+        </div>
+
+        <aside class="contact-card reveal" aria-label="Контактная информация">
+          <h3>Связаться напрямую</h3>
+
+          <dl class="contact-list">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📞</span>
+              <div>
+                <dt>Телефон</dt>
+                <dd><a href="tel:+78120000000">+7 (812) 000-00-00</a></dd>
+                <small>Ежедневно с 9:00 до 20:00</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">💬</span>
+              <div>
+                <dt>Мессенджеры</dt>
+                <dd>
+                  <a href="https://t.me/math_step_spb" target="_blank" rel="noopener">Telegram</a> ·
+                  <a href="https://wa.me/78120000000" target="_blank" rel="noopener">WhatsApp</a>
+                </dd>
+                <small>Ответим на вопросы и подскажем, с чего начать</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <div>
+                <dt>Город</dt>
+                <dd>Санкт-Петербург</dd>
+                <small>Офлайн-занятия в студии и онлайн из любого района</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">🕒</span>
+              <div>
+                <dt>Форматы</dt>
+                <dd>Онлайн и офлайн</dd>
+                <small>Индивидуально и в небольших группах</small>
+              </div>
+            </div>
+          </dl>
+
+          <p class="contact-badge"><span aria-hidden="true">✓</span> Первое занятие — знакомство и диагностика</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <rect x="3.4" y="14" width="4.2" height="6.6" rx="1.5" fill="#FFFFFF"/>
+              <rect x="9.9" y="9.4" width="4.2" height="11.2" rx="1.5" fill="#FFFFFF"/>
+              <rect x="16.4" y="4.8" width="4.2" height="15.8" rx="1.5" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="logo-text">Математика шаг за шагом</span>
+        </a>
+        <p>Бережные занятия математикой для детей дошкольного и младшего школьного возраста. Онлайн и офлайн.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#about">О занятиях</a></li>
+          <li><a href="#programs">Программы</a></li>
+          <li><a href="#how">Как проходят занятия</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contacts">Запись на занятие</a></li>
+          <li><a href="tel:+78120000000">+7 (812) 000-00-00</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 «Математика шаг за шагом». Санкт-Петербург.</span>
+      <span>Онлайн и офлайн занятия · Пробное занятие по записи</span>
+    </div>
+  </div>
+</footer>
+
+<a class="floating-cta" id="floating-cta" href="#contacts" aria-label="Записаться на пробное занятие">
+  <span class="floating-cta-icon" aria-hidden="true">✏️</span>
+  Записаться
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Мобильное меню */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('primary-nav');
+
+  function closeMenu() {
+    nav.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Открыть меню');
+  }
+
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('is-open');
+      burger.classList.toggle('is-open', isOpen);
+      burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    });
+
+    nav.addEventListener('click', function (event) {
+      if (event.target.tagName === 'A') {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 980) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* Появление блоков при прокрутке */
+  var revealItems = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window && revealItems.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealItems.forEach(function (item) {
+      observer.observe(item);
+    });
+  } else {
+    revealItems.forEach(function (item) {
+      item.classList.add('is-visible');
+    });
+  }
+
+  /* Индикатор прокрутки и плавающая кнопка записи */
+  var progress = document.getElementById('scroll-progress');
+  var floatingCta = document.getElementById('floating-cta');
+  var scrollTicking = false;
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var scrolled = window.pageYOffset || doc.scrollTop || 0;
+
+    if (progress) {
+      progress.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+    }
+
+    if (floatingCta) {
+      if (scrolled > 600) {
+        floatingCta.classList.add('is-visible');
+      } else {
+        floatingCta.classList.remove('is-visible');
+      }
+    }
+
+    scrollTicking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(onScroll);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+
+  onScroll();
+
+  /* Форма заявки */
+  var form = document.getElementById('booking-form');
+  var success = document.getElementById('form-success');
+
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      form.reset();
+      if (success) {
+        success.classList.add('is-visible');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
