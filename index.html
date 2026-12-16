@@ -226,7 +226,15 @@ section[id]{scroll-margin-top:92px;}
 .nav a:hover{color:var(--text);}
 .nav a:hover::after{transform:scaleX(1);}
 
-.header-cta{display:none;}
+.header-cta{
+  display:none;
+  padding:11px 20px;
+  font-size:.9rem;
+  flex-shrink:0;
+}
+@media (min-width: 1100px){
+  .header-cta{display:inline-flex;}
+}
 
 .burger{
   display:none;
@@ -1217,6 +1225,8 @@ input:focus,select:focus,textarea:focus{
       <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
     </nav>
+
+    <a class="btn btn-primary header-cta" href="#contacts">Записаться</a>
 
     <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
       <span></span><span></span><span></span>
